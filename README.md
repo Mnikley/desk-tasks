@@ -71,7 +71,7 @@ You need Python 3.11 or later from python.org (3.15 recommended) and
 [uv](https://docs.astral.sh/uv/). In PowerShell:
 
 ```powershell
-uv tool install --python-preference only-system --python 3.15 https://github.com/Mnikley/desk-tasks/releases/latest/download/desk_tasks-0.2.0-py3-none-any.whl
+uv tool install --python-preference only-system --python 3.15 https://github.com/Mnikley/desk-tasks/releases/latest/download/desk_tasks-0.2.1-py3-none-any.whl
 ```
 
 Start it with `desk-tasks` (if PowerShell doesn't find it, run `uv tool update-shell` and open a

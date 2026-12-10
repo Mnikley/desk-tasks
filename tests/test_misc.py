@@ -26,6 +26,13 @@ def test_settings_file_survives_bad_values_and_is_atomic(tmp_path: Path) -> None
     assert SettingsFile(p).get()["paused"] is None
 
 
+def test_the_app_reopens_in_the_last_view_unless_told_otherwise(tmp_path: Path) -> None:
+    p = tmp_path / "settings.json"
+    assert SettingsFile(p).get()["startView"] == "last"
+    SettingsFile(p).set({"startView": "today"})
+    assert SettingsFile(p).get()["startView"] == "today"
+
+
 def test_connection_keys_only_through_login() -> None:
     with pytest.raises(SettingsError):
         validate_patch({"user": "x"})

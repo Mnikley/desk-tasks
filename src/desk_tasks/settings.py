@@ -50,7 +50,7 @@ DEFAULTS: Settings = {
     "hotkeyQuickAdd": {"win": True, "alt": True, "ctrl": False, "shift": False, "key": "N"},
     "singleKeyShortcuts": True,
     "autostart": False,
-    "startView": "today",
+    "startView": "last",
     "geometry": None,
     "readOnly": False,
     "paused": None,

@@ -2,12 +2,7 @@
 // app (IndexedDB mirror shown instantly, then a sync). The settings column of the store
 // (read-only switch, paused writes) is written through to Python's settings.json.
 import { render } from "preact";
-import {
-	type Bridge,
-	type Settings,
-	type ShellEvent,
-	waitForBridge,
-} from "../bridge.ts";
+import { type Bridge, type ShellEvent, waitForBridge } from "../bridge.ts";
 import { CaldavClient } from "../core/caldav.ts";
 import type { Ctx, Logger } from "../core/ctx.ts";
 import {
@@ -22,7 +17,7 @@ import { App } from "./components/App.tsx";
 import { AppContext } from "./components/context.ts";
 import { FirstRun } from "./components/FirstRun.tsx";
 import { Controller, type UiPrefs } from "./controller.ts";
-import type { ViewId } from "./model.ts";
+import { startView } from "./model.ts";
 import { type ReminderState, Reminders } from "./reminders.ts";
 
 /** pyproject.toml's version (web/scripts/build.ts). */
@@ -48,13 +43,6 @@ function logger(bridge: Bridge): Logger {
 		warn: (m) => bridge.log("warn", m),
 		error: (m) => bridge.log("error", m),
 	};
-}
-
-function startView(s: Settings, prefs: Partial<UiPrefs> | undefined): ViewId {
-	if (s.startView === "last" && prefs?.view) return prefs.view;
-	if (s.startView === "upcoming") return { kind: "upcoming" };
-	if (s.startView === "all") return { kind: "all" };
-	return { kind: "today" };
 }
 
 /** The controller shell events go to; a new one replaces it after Log out and back in. */
@@ -128,7 +116,7 @@ export async function boot(
 		ctx,
 		bridge: b,
 		settings,
-		prefs: { ...prefs, view: startView(settings, prefs) },
+		prefs: { ...prefs, view: startView(settings.startView, prefs?.view) },
 		version: VERSION,
 		savePrefs: (p) => {
 			if (!db) return;

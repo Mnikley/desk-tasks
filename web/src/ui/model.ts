@@ -26,6 +26,14 @@ export type ViewId =
 export const viewKey = (v: ViewId) =>
 	v.kind === "list" ? `list:${v.href}` : v.kind;
 
+/** The view the app opens in: the "Start with" setting, or the last view (never Trash). */
+export function startView(setting: string, last: ViewId | undefined): ViewId {
+	if (setting === "last" && last && last.kind !== "trash") return last;
+	if (setting === "upcoming") return { kind: "upcoming" };
+	if (setting === "all") return { kind: "all" };
+	return { kind: "today" };
+}
+
 export interface Filter {
 	important: boolean;
 	tags: string[];

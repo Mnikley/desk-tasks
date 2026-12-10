@@ -383,3 +383,18 @@ describe("drop place", () => {
 		});
 	});
 });
+
+describe("startView", () => {
+	test("reopens the last view, except Trash; a fixed choice wins", async () => {
+		const { startView } = await import("../src/ui/model.ts");
+		const list = { kind: "list", href: "/l/" } as const;
+		expect(startView("last", { kind: "all" })).toEqual({ kind: "all" });
+		expect(startView("last", list)).toEqual(list);
+		expect(startView("last", { kind: "trash" })).toEqual({ kind: "today" });
+		expect(startView("last", undefined)).toEqual({ kind: "today" });
+		expect(startView("today", { kind: "all" })).toEqual({ kind: "today" });
+		expect(startView("upcoming", { kind: "all" })).toEqual({
+			kind: "upcoming",
+		});
+	});
+});

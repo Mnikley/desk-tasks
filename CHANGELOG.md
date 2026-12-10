@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+- desk-tasks now opens in the view you left (Today, Upcoming, All or a list), also after a
+  restart. If you chose a fixed view in Settings → Start with, it keeps opening there. Left in
+  Trash, it opens in Today.
+
 ## 0.2.0
 
 - **Installer:** `desk-tasks-setup.exe` installs desk-tasks for your Windows account in one
